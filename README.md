@@ -3,10 +3,6 @@
 </p>
 
 <p align="center">
-  <img src="./assets/about.svg" width="100%" alt="Sobre mim" />
-</p>
-
-<p align="center">
   <img src="./assets/stats.svg" width="100%" alt="Estatísticas dinâmicas do GitHub" />
 </p>
 
@@ -16,12 +12,12 @@
 
 <p align="center">
   <img src="./assets/projects/zeuz.svg" width="49%" alt="ZEUZ" />
-  <img src="./assets/projects/norby.svg" width="49%" alt="Norby" />
+  <a href="https://github.com/DigoDuck/Norby"><img src="./assets/projects/norby.svg" width="49%" alt="Norby" /></a>
 </p>
 
 <p align="center">
-  <img src="./assets/projects/petdash.svg" width="49%" alt="PetDash" />
-  <img src="./assets/projects/athenas.svg" width="49%" alt="Athenas" />
+  <a href="https://github.com/DigoDuck/Pet-Dash"><img src="./assets/projects/petdash.svg" width="49%" alt="PetDash" /></a>
+  <a href="https://github.com/DigoDuck/Athenas"><img src="./assets/projects/athenas.svg" width="49%" alt="Athenas" /></a>
 </p>
 
 <p align="center">
@@ -29,14 +25,10 @@
 </p>
 
 <p align="center">
-  <img src="./assets/contact.svg" width="100%" alt="Contato e localização" />
+  <img src="./assets/contact.svg" width="100%" alt="GitHub, LinkedIn e localização" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/DigoDuck">GitHub</a>
-  <!-- Adicione os links reais abaixo quando desejar:
-  • LinkedIn
-  • E-mail
-  • Portfólio
-  -->
+  <a href="https://github.com/DigoDuck">GitHub</a> •
+  <a href="https://www.linkedin.com/in/diogo-motta">LinkedIn</a>
 </p>
