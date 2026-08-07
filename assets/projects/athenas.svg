@@ -1,0 +1,61 @@
+<svg width="720" height="230" viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="720" y2="230">
+    <stop offset="0" stop-color="#09131F"/>
+    <stop offset="1" stop-color="#07111C"/>
+  </linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#B970E8"/>
+    <stop offset="1" stop-color="#7446C7"/>
+  </linearGradient>
+</defs>
+
+<rect x="1" y="1" width="718" height="228" rx="18" fill="url(#bg)" stroke="#33485D" stroke-width="2"/>
+
+<!-- editorial accent -->
+<rect x="0" y="0" width="8" height="230" rx="4" fill="url(#accent)"/>
+<path d="M0 198 C80 174 132 192 196 218" stroke="#B970E8" stroke-width="7" opacity=".22" fill="none"/>
+<path d="M522 8 C604 22 653 8 720 0" stroke="#7446C7" stroke-width="8" opacity=".18" fill="none"/>
+
+<!-- large background monogram -->
+<text x="525" y="174"
+      font-family="Arial,Helvetica,sans-serif"
+      font-size="176" font-weight="900"
+      fill="#B970E8" opacity=".075">A</text>
+
+<!-- eyebrow -->
+<text x="34" y="39"
+      font-family="Arial,Helvetica,sans-serif"
+      font-size="12.5" font-weight="700" letter-spacing="1.4"
+      fill="#8297AD">SOFTWARE PROJECT</text>
+
+<!-- title -->
+<text x="34" y="75"
+      font-family="Arial,Helvetica,sans-serif"
+      font-size="30" font-weight="900"
+      fill="#B970E8">ATHENAS</text>
+
+<text x="34" y="105" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#EAF0F7">Projeto em desenvolvimento com foco em uma arquitetura</text>
+<text x="34" y="129" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#EAF0F7">bem estruturada, organização e evolução contínua.</text>
+
+    <rect x="34" y="164" width="72" height="28" rx="7" fill="#142236" stroke="#2D425A" stroke-width="1"/>
+    <text x="70.0" y="183" text-anchor="middle"
+          font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#EAF0F7">Software</text>
+    <rect x="116" y="164" width="92" height="28" rx="7" fill="#142236" stroke="#2D425A" stroke-width="1"/>
+    <text x="162.0" y="183" text-anchor="middle"
+          font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#EAF0F7">Architecture</text>
+    <rect x="218" y="164" width="66" height="28" rx="7" fill="#142236" stroke="#2D425A" stroke-width="1"/>
+    <text x="251.0" y="183" text-anchor="middle"
+          font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#EAF0F7">Project</text>
+
+<!-- footer -->
+<line x1="34" y1="205" x2="686" y2="205" stroke="#203146" stroke-width="1"/>
+<text x="34" y="222"
+      font-family="Arial,Helvetica,sans-serif"
+      font-size="12.5" fill="#8297AD">Detalhes técnicos serão adicionados conforme o projeto evoluir</text>
+
+<text x="676" y="221"
+      text-anchor="end"
+      font-family="Arial,Helvetica,sans-serif"
+      font-size="16" font-weight="700" fill="#B970E8">↗</text>
+</svg>

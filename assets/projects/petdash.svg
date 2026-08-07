@@ -1,0 +1,61 @@
+<svg width="720" height="230" viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="720" y2="230">
+    <stop offset="0" stop-color="#09131F"/>
+    <stop offset="1" stop-color="#07111C"/>
+  </linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#C9A35B"/>
+    <stop offset="1" stop-color="#8B3148"/>
+  </linearGradient>
+</defs>
+
+<rect x="1" y="1" width="718" height="228" rx="18" fill="url(#bg)" stroke="#33485D" stroke-width="2"/>
+
+<!-- editorial accent -->
+<rect x="0" y="0" width="8" height="230" rx="4" fill="url(#accent)"/>
+<path d="M0 198 C80 174 132 192 196 218" stroke="#C9A35B" stroke-width="7" opacity=".22" fill="none"/>
+<path d="M522 8 C604 22 653 8 720 0" stroke="#8B3148" stroke-width="8" opacity=".18" fill="none"/>
+
+<!-- large background monogram -->
+<text x="525" y="174"
+      font-family="Arial,Helvetica,sans-serif"
+      font-size="176" font-weight="900"
+      fill="#C9A35B" opacity=".075">P</text>
+
+<!-- eyebrow -->
+<text x="34" y="39"
+      font-family="Arial,Helvetica,sans-serif"
+      font-size="12.5" font-weight="700" letter-spacing="1.4"
+      fill="#8297AD">PET BUSINESS MANAGEMENT</text>
+
+<!-- title -->
+<text x="34" y="75"
+      font-family="Arial,Helvetica,sans-serif"
+      font-size="30" font-weight="900"
+      fill="#C9A35B">PETDASH</text>
+
+<text x="34" y="105" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#EAF0F7">Dashboard de gestão para operações pet, clientes,</text>
+<text x="34" y="129" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#EAF0F7">serviços, atendimentos e indicadores do negócio.</text>
+
+    <rect x="34" y="164" width="86" height="28" rx="7" fill="#142236" stroke="#2D425A" stroke-width="1"/>
+    <text x="77.0" y="183" text-anchor="middle"
+          font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#EAF0F7">Dashboard</text>
+    <rect x="130" y="164" width="76" height="28" rx="7" fill="#142236" stroke="#2D425A" stroke-width="1"/>
+    <text x="168.0" y="183" text-anchor="middle"
+          font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#EAF0F7">Analytics</text>
+    <rect x="216" y="164" width="68" height="28" rx="7" fill="#142236" stroke="#2D425A" stroke-width="1"/>
+    <text x="250.0" y="183" text-anchor="middle"
+          font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#EAF0F7">Product</text>
+
+<!-- footer -->
+<line x1="34" y1="205" x2="686" y2="205" stroke="#203146" stroke-width="1"/>
+<text x="34" y="222"
+      font-family="Arial,Helvetica,sans-serif"
+      font-size="12.5" fill="#8297AD">Gestão operacional • experiência de produto • analytics</text>
+
+<text x="676" y="221"
+      text-anchor="end"
+      font-family="Arial,Helvetica,sans-serif"
+      font-size="16" font-weight="700" fill="#C9A35B">↗</text>
+</svg>

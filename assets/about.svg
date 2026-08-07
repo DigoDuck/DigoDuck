@@ -1,0 +1,22 @@
+<svg width="1496" height="142" viewBox="0 0 1496 142" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1496" y2="142">
+    <stop offset="0" stop-color="#07101B"/>
+    <stop offset="1" stop-color="#08131F"/>
+  </linearGradient>
+  <style>
+    .title{font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:800;fill:#FF4038}
+    .body{font-family:Arial,Helvetica,sans-serif;font-size:17px;fill:#F4F7FA}
+    .muted{font-family:Arial,Helvetica,sans-serif;font-size:14px;fill:#93A6BA}
+  </style>
+</defs>
+<rect x="1" y="1" width="1494" height="140" rx="17" fill="url(#bg)" stroke="#304458" stroke-width="2"/>
+<text x="28" y="38" class="title">// SOBRE MIM</text>
+<text x="28" y="74" class="body">Desenvolvedor Full Stack focado em aplicações modernas, produtos digitais e soluções com IA aplicada.</text>
+<text x="28" y="101" class="body">Interesse especial em arquitetura de software, automação, agentes de IA e experiências de produto bem estruturadas.</text>
+<text x="28" y="126" class="muted">Software • IA aplicada • Automação • Produto</text>
+
+<path d="M1310 28 C1350 15 1394 18 1435 36 C1404 40 1378 56 1355 79 C1345 58 1331 41 1310 28 Z" fill="#1557D5" opacity=".32"/>
+<path d="M1370 66 L1442 40" stroke="#2D78FF" stroke-width="6" opacity=".35" stroke-linecap="round"/>
+<path d="M47 122 L258 122" stroke="#FF4038" stroke-width="4" opacity=".72" stroke-linecap="round"/>
+</svg>
