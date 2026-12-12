@@ -131,7 +131,7 @@
 <circle cx="233" cy="911" r="5" fill="#22C55E"/>
 <text x="246" y="916" class="lang">Outras</text>
 <text x="372" y="916" class="pct" text-anchor="end">&lt;1%</text>
-<g clip-path="url(#bar)"><g class="draw" style="animation-delay:700ms"><rect x="60" y="798" width="183.857" height="10" fill="#3B6CF6"/><rect x="243.857" y="798" width="68.2322" height="10" fill="#8B5CF6"/><rect x="312.089" y="798" width="46.5557" height="10" fill="#EC4899"/><rect x="358.645" y="798" width="7.39042" height="10" fill="#F97316"/><rect x="366.035" y="798" width="3.66376" height="10" fill="#EAB308"/><rect x="369.699" y="798" width="2.30128" height="10" fill="#22C55E"/></g></g>
+<g clip-path="url(#bar)"><g class="draw" style="animation-delay:700ms"><rect x="60" y="798" width="183.906" height="10" fill="#3B6CF6"/><rect x="243.906" y="798" width="68.2061" height="10" fill="#8B5CF6"/><rect x="312.112" y="798" width="46.5379" height="10" fill="#EC4899"/><rect x="358.65" y="798" width="7.3876" height="10" fill="#F97316"/><rect x="366.037" y="798" width="3.66236" height="10" fill="#EAB308"/><rect x="369.7" y="798" width="2.3004" height="10" fill="#22C55E"/></g></g>
 <text x="60" y="952" class="mono">por bytes de código, sem forks</text>
 </g>
 <g class="in" style="animation-delay:540ms"><clipPath id="p9"><rect x="412" y="740" width="552" height="232" rx="22"/></clipPath><g clip-path="url(#p9)"><use href="#frost" class="drift"/></g><rect x="412" y="740" width="552" height="232" rx="22" fill="rgba(250,251,252,0.80)"/><rect x="412.5" y="740.5" width="551" height="231" rx="21.5" fill="none" stroke="#0D1114" stroke-opacity=".10"/><rect x="413.5" y="741.5" width="549" height="229" rx="20.5" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
@@ -350,7 +350,7 @@
 <rect x="918" y="884" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.66" class="cell" style="animation-delay:1032ms"/>
 <rect x="918" y="900" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.66" class="cell" style="animation-delay:1032ms"/>
 <rect x="918" y="916" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.07" class="cell" style="animation-delay:1032ms"/>
-<text x="436" y="952" class="mono">atualizado em 11 dez 2026</text>
+<text x="436" y="952" class="mono">atualizado em 12 dez 2026</text>
 <rect x="894" y="941" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.9"/>
 <rect x="878" y="941" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.66"/>
 <rect x="862" y="941" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.44"/>
