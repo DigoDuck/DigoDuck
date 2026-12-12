@@ -43,17 +43,17 @@
 <text x="484.4" y="329" class="chip" text-anchor="middle">Docker</text>
 <text x="628" y="148" class="h">Últimos 12 meses</text>
 <text x="940" y="148" class="mono" text-anchor="end">no GitHub desde 2023</text>
-<text x="628" y="204" class="value">1.492</text>
+<text x="628" y="204" class="value">1.496</text>
 <text x="628" y="226" class="label">commits públicos</text>
-<text x="800" y="204" class="value">277</text>
+<text x="800" y="204" class="value">278</text>
 <text x="800" y="226" class="label">pull requests públicos</text>
-<text x="628" y="286" class="value">155</text>
+<text x="628" y="286" class="value">156</text>
 <text x="628" y="308" class="label">dias com contribuição</text>
 <text x="800" y="286" class="value">3</text>
 <text x="800" y="308" class="label">dias seguidos até hoje</text>
 <line x1="628" y1="250" x2="940" y2="250" stroke="#0D1114" stroke-opacity=".10"/>
 <line x1="792" y1="172" x2="792" y2="330" stroke="#0D1114" stroke-opacity=".10"/>
-<text x="628" y="344" class="mono">11 repositórios públicos</text>
+<text x="628" y="344" class="mono">12 repositórios públicos</text>
 <rect x="37" y="381" width="296.667" height="162" rx="21" fill="none" stroke="url(#spectrum)" stroke-width="2"/>
 <text x="58" y="412" class="mono">Python · MCP</text>
 <rect x="246.267" y="397" width="66.4" height="22" rx="11" fill="none" stroke="#0D1114" stroke-opacity=".18"/>
@@ -119,10 +119,10 @@
 <circle cx="233" cy="911" r="5" fill="#22C55E"/>
 <text x="246" y="916" class="lang">Outras</text>
 <text x="372" y="916" class="pct" text-anchor="end">&lt;1%</text>
-<g clip-path="url(#bar)"><rect x="60" y="798" width="183.398" height="10" fill="#3B6CF6"/><rect x="243.398" y="798" width="68.4765" height="10" fill="#8B5CF6"/><rect x="311.874" y="798" width="46.7224" height="10" fill="#EC4899"/><rect x="358.597" y="798" width="7.41689" height="10" fill="#F97316"/><rect x="366.014" y="798" width="3.67688" height="10" fill="#EAB308"/><rect x="369.69" y="798" width="2.30952" height="10" fill="#22C55E"/></g>
+<g clip-path="url(#bar)"><rect x="60" y="798" width="183.677" height="10" fill="#3B6CF6"/><rect x="243.677" y="798" width="68.3281" height="10" fill="#8B5CF6"/><rect x="312.005" y="798" width="46.6212" height="10" fill="#EC4899"/><rect x="358.626" y="798" width="7.40081" height="10" fill="#F97316"/><rect x="366.027" y="798" width="3.66891" height="10" fill="#EAB308"/><rect x="369.695" y="798" width="2.30452" height="10" fill="#22C55E"/></g>
 <text x="60" y="952" class="mono">por bytes de código, sem forks</text>
 <text x="436" y="778" class="h">Atividade</text>
-<text x="940" y="778" class="mono" text-anchor="end">1.832 contribuições em 12 meses</text>
+<text x="940" y="778" class="mono" text-anchor="end">1.838 contribuições em 12 meses</text>
 <text x="436" y="846.5" class="tiny">seg</text>
 <text x="436" y="878.5" class="tiny">qua</text>
 <text x="436" y="910.5" class="tiny">sex</text>
@@ -204,7 +204,7 @@
 <rect x="630" y="852" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.07"/>
 <rect x="630" y="868" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.07"/>
 <rect x="630" y="884" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.07"/>
-<rect x="630" y="900" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.07"/>
+<rect x="630" y="900" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.66"/>
 <rect x="630" y="916" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.66"/>
 <rect x="646" y="820" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.07"/>
 <rect x="646" y="836" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.66"/>
@@ -334,7 +334,8 @@
 <rect x="918" y="852" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.07"/>
 <rect x="918" y="868" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.44"/>
 <rect x="918" y="884" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.66"/>
-<rect x="918" y="900" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.44"/>
+<rect x="918" y="900" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.66"/>
+<rect x="918" y="916" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.07"/>
 <text x="436" y="952" class="mono">atualizado em 11 dez 2026</text>
 <rect x="894" y="941" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.9"/>
 <rect x="878" y="941" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.66"/>
