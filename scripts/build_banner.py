@@ -146,10 +146,21 @@ def build(user, today):
     days = [d for w in cal["weeks"] for d in w["contributionDays"]]
     counts = [d["contributionCount"] for d in days]
 
-    out, panels = [], []  # panels: retângulos de vidro, recortam o fundo desfocado
+    out = []
+    ids = iter(range(100))
 
-    def glass(x, y, w, h):
-        panels.append((x, y, w, h))
+    def panel(x, y, w, h, delay):
+        """Abre o grupo de um painel de vidro (entra com atraso em ms); a seção fecha com </g>."""
+        i = next(ids)
+        box = f'x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}"'
+        out.append(
+            f'<g class="in" style="animation-delay:{delay}ms">'
+            f'<clipPath id="p{i}"><rect {box} rx="22"/></clipPath>'
+            f'<g clip-path="url(#p{i})"><use href="#frost" class="drift"/></g>'  # o recorte não acompanha a deriva
+            f'<rect {box} rx="22" fill="{PANEL}"/>'
+            f'<rect x="{x + .5:g}" y="{y + .5:g}" width="{w - 1:g}" height="{h - 1:g}" rx="21.5" fill="none" stroke="{INK}" stroke-opacity=".10"/>'
+            f'<rect x="{x + 1.5:g}" y="{y + 1.5:g}" width="{w - 3:g}" height="{h - 3:g}" rx="20.5" fill="none" stroke="url(#rim)" stroke-width="1.5"/>'
+        )
 
     # --- grade -------------------------------------------------------------
     rail_y, rail_h = M, 56
@@ -164,19 +175,21 @@ def build(user, today):
     H = bottom_y + bottom_h + M
 
     # --- trilho --------------------------------------------------------------
-    out.append(f'<rect x="{M}" y="{rail_y}" width="{CW}" height="{rail_h}" rx="22" fill="{RAIL}" filter="url(#tab)"/>')
+    out.append('<g class="in">')
+    out.append(f'<rect x="{M}" y="{rail_y}" width="{CW}" height="{rail_h}" rx="22" fill="{RAIL}"/>')
     out.append(text(M + 30, rail_y + 38, "D", "mark", "middle"))
     out.append(f'<rect x="{M + 21}" y="{rail_y + 43}" width="18" height="3" rx="1.5" fill="url(#spectrum)"/>')
     out.append(f'<line x1="{M + 60}" y1="{rail_y + 16}" x2="{M + 60}" y2="{rail_y + 40}" stroke="{CREAM}" stroke-opacity=".18"/>')
     out.append(text(M + 76, rail_y + 34, "DigoDuck", "railname"))
     out.append(text(M + CW - 28, rail_y + 33, "   ·   ".join(LINKS), "raillink", "end", ' xml:space="preserve"'))
+    out.append("</g>")
 
     # --- apresentação -----------------------------------------------------------
     x, y = M, hero_y
-    glass(x, y, hero_w, hero_h)
+    panel(x, y, hero_w, hero_h, 60)
     out.append(text(x + 32, y + 42, ROLE, "mono"))
     out.append(text(x + 30, y + 100, NAME, "name"))
-    out.append(f'<rect x="{x + 32}" y="{y + 118}" width="132" height="4" rx="2" fill="url(#spectrum)"/>')
+    out.append(f'<rect x="{x + 32}" y="{y + 118}" width="132" height="4" rx="2" fill="url(#spectrum)" class="draw" style="animation-delay:320ms"/>')
     for i, line in enumerate(BIO):
         out.append(text(x + 32, y + 154 + i * 25, line, "bio"))
     cx = x + 32
@@ -185,10 +198,11 @@ def build(user, today):
         out.append(f'<rect x="{cx:g}" y="{y + 202}" width="{cw:g}" height="28" rx="14" fill="#FFFFFF" fill-opacity=".7" stroke="{INK}" stroke-opacity=".12"/>')
         out.append(text(cx + cw / 2, y + 221, tech, "chip", "middle"))
         cx += cw + 8
+    out.append("</g>")
 
     # --- números -------------------------------------------------------------
     x, y, w = stats_x, hero_y, stats_w
-    glass(x, y, w, hero_h)
+    panel(x, y, w, hero_h, 120)
     out.append(text(x + 24, y + 40, "Últimos 12 meses", "h"))
     out.append(text(x + w - 24, y + 40, f"no GitHub desde {user['createdAt'][:4]}", "mono", "end"))
     cells = [
@@ -206,12 +220,13 @@ def build(user, today):
     out.append(f'<line x1="{x + 24}" y1="{y + 142}" x2="{x + w - 24}" y2="{y + 142}" stroke="{INK}" stroke-opacity=".10"/>')
     out.append(f'<line x1="{x + 24 + col + 8:g}" y1="{y + 64}" x2="{x + 24 + col + 8:g}" y2="{y + 222}" stroke="{INK}" stroke-opacity=".10"/>')
     out.append(text(x + 24, y + hero_h - 20, f"{num(user['repositories']['totalCount'])} repositórios públicos", "mono"))
+    out.append("</g>")
 
     # --- projetos ------------------------------------------------------------
     for i, (name, vis, stack, desc) in enumerate(PROJECTS):
         x = M + (i % 3) * (card_w + G)
         y = cards_y + (i // 3) * (card_h + G)
-        glass(x, y, card_w, card_h)
+        panel(x, y, card_w, card_h, 180 + 50 * i)
         if i == 0:
             out.append(f'<rect x="{x + 1:g}" y="{y + 1}" width="{card_w - 2:g}" height="{card_h - 2}" rx="21" fill="none" stroke="url(#spectrum)" stroke-width="2"/>')
         out.append(text(x + 22, y + 32, stack, "mono"))
@@ -224,10 +239,11 @@ def build(user, today):
             raise ValueError(f"descrição de {name} passa de 3 linhas: encurte o texto")
         for j, line in enumerate(lines):
             out.append(text(x + 22, y + 94 + j * 20, line, "desc"))
+        out.append("</g>")
 
     # --- linguagens ------------------------------------------------------------
     x, y = M, bottom_y
-    glass(x, y, lang_w, bottom_h)
+    panel(x, y, lang_w, bottom_h, 480)
     out.append(text(x + 24, y + 38, "Linguagens", "h"))
     out.append(text(x + lang_w - 24, y + 38, "repositórios públicos", "mono", "end"))
     rows = language_rows(user["repositories"]["nodes"])
@@ -245,12 +261,13 @@ def build(user, today):
         out.append(f'<circle cx="{cx + 5:g}" cy="{cy - 5}" r="5" fill="{SPECTRUM[i]}"/>')
         out.append(text(cx + 18, cy, name, "lang"))
         out.append(text(cx + bar_w / 2 - 12, cy, "<1%" if pct < 1 else f"{pct:.0f}%", "pct", "end"))
-    out.append(f'<g clip-path="url(#bar)">{"".join(seg)}</g>')
+    out.append(f'<g clip-path="url(#bar)"><g class="draw" style="animation-delay:700ms">{"".join(seg)}</g></g>')
     out.append(text(x + 24, y + bottom_h - 20, "por bytes de código, sem forks", "mono"))
+    out.append("</g>")
 
     # --- atividade ---------------------------------------------------------------
     x, y, w = act_x, bottom_y, act_w
-    glass(x, y, w, bottom_h)
+    panel(x, y, w, bottom_h, 540)
     out.append(text(x + 24, y + 38, "Atividade", "h"))
     out.append(text(x + w - 24, y + 38, f"{num(cal['totalContributions'])} contribuições em 12 meses", "mono", "end"))
     gx, gy, step, cell = x + 58, y + 80, 16, 13
@@ -266,7 +283,7 @@ def build(user, today):
             if day.day == 1:
                 out.append(text(gx + wi * step, y + 70, MONTHS[day.month - 1], "tiny"))
             a = alpha[level(d["contributionCount"])]
-            out.append(f'<rect x="{gx + wi * step}" y="{gy + row * step}" width="{cell}" height="{cell}" rx="3" fill="{INK}" fill-opacity="{a}"/>')
+            out.append(f'<rect x="{gx + wi * step}" y="{gy + row * step}" width="{cell}" height="{cell}" rx="3" fill="{INK}" fill-opacity="{a}" class="cell" style="animation-delay:{640 + wi * 14}ms"/>')
     out.append(text(x + 24, y + bottom_h - 20, f"atualizado em {today.day} {MONTHS[today.month - 1]} {today.year}", "mono"))
     lx = x + w - 24 - 30
     for i in range(4, -1, -1):
@@ -274,11 +291,12 @@ def build(user, today):
         out.append(f'<rect x="{lx}" y="{y + bottom_h - 31}" width="{cell}" height="{cell}" rx="3" fill="{INK}" fill-opacity="{alpha[i]}"/>')
     out.append(text(x + w - 24, y + bottom_h - 20, "mais", "tiny", "end"))
     out.append(text(lx - 8, y + bottom_h - 20, "menos", "tiny", "end"))
+    out.append("</g>")
 
-    return H, panels, out
+    return H, out
 
 
-def render(H, panels, body):
+def render(H, body):
     fonts = "".join(
         f"@font-face{{font-family:'{fam}';src:url(data:font/woff2;base64,{b64(ASSETS / 'fonts' / f)}) format('woff2');font-weight:100 900}}"
         for fam, f in (("Space Grotesk", "SpaceGrotesk.woff2"), ("Inter", "Inter.woff2"),
@@ -304,35 +322,33 @@ def render(H, panels, body):
         + f".pct{{{mono};font-size:12.5px;fill:{INK2}}}"
         + f".tiny{{{mono};font-size:11px;fill:{INK2}}}"
         + f".raillink{{{mono};font-size:12.5px;fill:{CREAM};fill-opacity:.78}}"
+        # Movimento com os tokens do Hub: lenta 320 ms, expo para o que entra, suave para o que vai e volta.
+        + "@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}"
+        + "@keyframes draw{from{transform:scaleX(0)}to{transform:none}}"
+        + "@keyframes fade{from{opacity:0}to{opacity:1}}"
+        + "@keyframes drift{0%{transform:none}50%{transform:translate(-30px,20px) scale(1.06) rotate(.8deg)}"
+        + "100%{transform:translate(24px,-16px) scale(1.04) rotate(-.6deg)}}"
+        + ".in{animation:rise 320ms cubic-bezier(.16,1,.3,1) both}"
+        + ".draw{transform-box:fill-box;transform-origin:left center;animation:draw 600ms cubic-bezier(.16,1,.3,1) both}"
+        + ".cell{animation:fade 200ms cubic-bezier(.65,0,.35,1) both}"
+        + f".drift{{transform-origin:{W / 2:g}px {H / 2:g}px;animation:drift 24s cubic-bezier(.65,0,.35,1) infinite alternate}}"
+        + "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
     )
     stops = "".join(f'<stop offset="{i / 6:.3f}" stop-color="{c}"/>' for i, c in enumerate(SPECTRUM))
-    clip = "".join(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="22"/>' for x, y, w, h in panels)
-    fills = "".join(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="22" fill="{PANEL}"/>' for x, y, w, h in panels)
-    rims = "".join(
-        f'<rect x="{x + .5:g}" y="{y + .5:g}" width="{w - 1:g}" height="{h - 1:g}" rx="21.5" fill="none" stroke="{INK}" stroke-opacity=".10"/>'
-        f'<rect x="{x + 1.5:g}" y="{y + 1.5:g}" width="{w - 3:g}" height="{h - 3:g}" rx="20.5" fill="none" stroke="url(#rim)" stroke-width="1.5"/>'
-        for x, y, w, h in panels
-    )
+    box = f'x="-60" y="-60" width="{W + 120}" height="{H + 120:g}" preserveAspectRatio="none"'
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H:g}" viewBox="0 0 {W} {H:g}" role="img" aria-label="{escape(NAME)}, perfil no GitHub">
 <defs>
 <style>{css}</style>
-<image id="bg" x="-60" y="-60" width="{W + 120}" height="{H + 120:g}" preserveAspectRatio="none" href="data:image/webp;base64,{b64(ASSETS / 'hub-background.webp')}"/>
+<image id="bg" {box} href="data:image/webp;base64,{b64(ASSETS / 'hub-background.webp')}"/>
+<image id="frost" {box} href="data:image/webp;base64,{b64(ASSETS / 'hub-frost.webp')}"/>
+<pattern id="grain" width="256" height="256" patternUnits="userSpaceOnUse"><image width="256" height="256" href="data:image/png;base64,{b64(ASSETS / 'hub-grain.png')}"/></pattern>
 <clipPath id="frame"><rect width="{W}" height="{H:g}" rx="28"/></clipPath>
-<clipPath id="glass">{clip}</clipPath>
 <linearGradient id="spectrum">{stops}</linearGradient>
 <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient>
-<filter id="frost" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="24"/><feColorMatrix type="saturate" values="1.1"/></filter>
-<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix type="saturate" values="0"/></filter>
-<filter id="tab" x="-5%" y="-30%" width="110%" height="190%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="{INK}" flood-opacity=".22"/></filter>
-<filter id="lift" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="{INK}" flood-opacity=".12"/></filter>
 </defs>
 <g clip-path="url(#frame)">
-<use href="#bg"/>
-<rect width="{W}" height="{H:g}" filter="url(#grain)" opacity=".5" style="mix-blend-mode:overlay"/>
-<g filter="url(#lift)">{fills.replace(PANEL, "#fff")}</g>
-<g clip-path="url(#glass)"><use href="#bg" filter="url(#frost)"/></g>
-{fills}
-{rims}
+<use href="#bg" class="drift"/>
+<rect width="{W}" height="{H:g}" fill="url(#grain)" opacity=".5" style="mix-blend-mode:overlay"/>
 {chr(10).join(body)}
 </g>
 </svg>

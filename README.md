@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner.svg" width="100%" alt="Diogo Motta, desenvolvedor full stack em Salvador: commits, pull requests e sequência dos últimos 12 meses, seis projetos, linguagens e atividade recente no GitHub" />
+  <a href="https://diogo-dev.vercel.app"><img src="./assets/banner.svg" width="100%" alt="Diogo Motta, desenvolvedor full stack em Salvador: commits, pull requests e sequência dos últimos 12 meses, seis projetos, linguagens e atividade recente no GitHub" /></a>
 </p>
 
 <p align="center">
