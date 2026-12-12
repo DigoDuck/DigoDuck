@@ -9,6 +9,8 @@ on:
     paths:
       - "scripts/build_banner.py"
       - "assets/hub-background.webp"
+      - "assets/hub-frost.webp"
+      - "assets/hub-grain.png"
       - "assets/fonts/**"
       - ".github/workflows/update-profile.yml"
 
