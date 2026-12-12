@@ -7,11 +7,9 @@ on:
   push:
     branches: ["main"]
     paths:
-      - "scripts/update_stats.py"
-      - "scripts/update_metrics.py"
-      - "assets/stats.svg"
-      - "assets/metrics.svg"
-      - "assets/metrics-template.png"
+      - "scripts/build_banner.py"
+      - "assets/hub-background.webp"
+      - "assets/fonts/**"
       - ".github/workflows/update-profile.yml"
 
 permissions:
@@ -29,29 +27,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Instalar dependências
-        run: python -m pip install pillow
-
-      - name: Atualizar estatísticas
+      - name: Gerar banner
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USERNAME: DigoDuck
-        run: python scripts/update_stats.py
-
-      - name: Atualizar linguagens e atividade
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PROFILE_USERNAME: DigoDuck
-        run: python scripts/update_metrics.py
+        run: python scripts/build_banner.py
 
       - name: Commitar alterações
         run: |
-          if git diff --quiet -- assets/stats.svg assets/metrics.svg; then
+          if git diff --quiet -- assets/banner.svg; then
             echo "Nenhuma alteração."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats.svg assets/metrics.svg
-          git commit -m "chore: atualiza métricas do perfil"
+          git add assets/banner.svg
+          git commit -m "chore: atualiza banner do perfil"
           git push
