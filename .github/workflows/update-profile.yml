@@ -30,8 +30,6 @@ jobs:
       - name: Gerar banner
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Opcional: com ele o banner conta também os commits em repositórios privados.
-          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
           PROFILE_USERNAME: DigoDuck
         run: python scripts/build_banner.py
 

@@ -4,7 +4,7 @@
 O SVG é autossuficiente (fundo, fontes e grão embutidos) porque o GitHub não carrega
 recurso externo dentro de imagem. Só stdlib.
 
-Token: PROFILE_TOKEN (vê commits privados) ou, sem ele, GITHUB_TOKEN (só públicos).
+Commits e PRs contam só repositórios públicos: o GitHub não soma os privados nem com token do dono.
 """
 import base64
 import json
@@ -140,12 +140,11 @@ def b64(path):
     return base64.b64encode(path.read_bytes()).decode("ascii")
 
 
-def build(user, all_scope, today):
+def build(user, today):
     cc = user["contributionsCollection"]
     cal = cc["contributionCalendar"]
     days = [d for w in cal["weeks"] for d in w["contributionDays"]]
     counts = [d["contributionCount"] for d in days]
-    scope = "" if all_scope else " públicos"
 
     out, panels = [], []  # panels: retângulos de vidro, recortam o fundo desfocado
 
@@ -193,8 +192,8 @@ def build(user, all_scope, today):
     out.append(text(x + 24, y + 40, "Últimos 12 meses", "h"))
     out.append(text(x + w - 24, y + 40, f"no GitHub desde {user['createdAt'][:4]}", "mono", "end"))
     cells = [
-        (num(cc["totalCommitContributions"]), f"commits{scope}"),
-        (num(cc["totalPullRequestContributions"]), f"pull requests{scope}"),
+        (num(cc["totalCommitContributions"]), "commits públicos"),
+        (num(cc["totalPullRequestContributions"]), "pull requests públicos"),
         (num(sum(c > 0 for c in counts)), "dias com contribuição"),
         (num(current_streak(counts)), "dias seguidos até hoje"),
     ]
@@ -351,8 +350,7 @@ def selfcheck():
 
 if __name__ == "__main__":
     selfcheck()
-    profile_token = os.environ.get("PROFILE_TOKEN", "")
-    user = fetch(profile_token or os.environ["GITHUB_TOKEN"])
+    user = fetch(os.environ["GITHUB_TOKEN"])
     today = datetime.now(timezone(timedelta(hours=-3))).date()  # Salvador, sem horário de verão
-    OUT.write_text(render(*build(user, bool(profile_token), today)), encoding="utf-8")
+    OUT.write_text(render(*build(user, today)), encoding="utf-8")
     print(f"{OUT.relative_to(ROOT)}: {OUT.stat().st_size // 1024} KB")
