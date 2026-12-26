@@ -41,13 +41,13 @@
 <g class="in" style="animation-delay:120ms"><clipPath id="p1"><rect x="604" y="108" width="360" height="256" rx="22"/></clipPath><g clip-path="url(#p1)"><use href="#frost" class="drift"/></g><rect x="604" y="108" width="360" height="256" rx="22" fill="rgba(250,251,252,0.80)"/><rect x="604.5" y="108.5" width="359" height="255" rx="21.5" fill="none" stroke="#0D1114" stroke-opacity=".10"/><rect x="605.5" y="109.5" width="357" height="253" rx="20.5" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
 <text x="628" y="148" class="h">Últimos 12 meses</text>
 <text x="940" y="148" class="mono" text-anchor="end">no GitHub desde 2023</text>
-<text x="628" y="204" class="value">1.711</text>
+<text x="628" y="204" class="value">1.712</text>
 <text x="628" y="226" class="label">commits públicos</text>
-<text x="800" y="204" class="value">306</text>
+<text x="800" y="204" class="value">307</text>
 <text x="800" y="226" class="label">pull requests públicos</text>
-<text x="628" y="286" class="value">166</text>
+<text x="628" y="286" class="value">167</text>
 <text x="628" y="308" class="label">dias com contribuição</text>
-<text x="800" y="286" class="value">7</text>
+<text x="800" y="286" class="value">8</text>
 <text x="800" y="308" class="label">dias seguidos até hoje</text>
 <line x1="628" y1="250" x2="940" y2="250" stroke="#0D1114" stroke-opacity=".10"/>
 <line x1="792" y1="172" x2="792" y2="330" stroke="#0D1114" stroke-opacity=".10"/>
@@ -131,12 +131,12 @@
 <circle cx="233" cy="911" r="5" fill="#22C55E"/>
 <text x="246" y="916" class="lang">Outras</text>
 <text x="372" y="916" class="pct" text-anchor="end">&lt;1%</text>
-<g clip-path="url(#bar)"><g class="draw" style="animation-delay:700ms"><rect x="60" y="798" width="187.861" height="10" fill="#3B6CF6"/><rect x="247.861" y="798" width="67.7932" height="10" fill="#8B5CF6"/><rect x="315.654" y="798" width="42.5215" height="10" fill="#EC4899"/><rect x="358.176" y="798" width="8.59165" height="10" fill="#F97316"/><rect x="366.767" y="798" width="3.17792" height="10" fill="#EAB308"/><rect x="369.945" y="798" width="2.05479" height="10" fill="#22C55E"/></g></g>
+<g clip-path="url(#bar)"><g class="draw" style="animation-delay:700ms"><rect x="60" y="798" width="187.771" height="10" fill="#3B6CF6"/><rect x="247.771" y="798" width="67.9715" height="10" fill="#8B5CF6"/><rect x="315.743" y="798" width="42.4301" height="10" fill="#EC4899"/><rect x="358.173" y="798" width="8.60579" height="10" fill="#F97316"/><rect x="366.779" y="798" width="3.17109" height="10" fill="#EAB308"/><rect x="369.95" y="798" width="2.05037" height="10" fill="#22C55E"/></g></g>
 <text x="60" y="952" class="mono">por bytes de código, sem forks</text>
 </g>
 <g class="in" style="animation-delay:540ms"><clipPath id="p9"><rect x="412" y="740" width="552" height="232" rx="22"/></clipPath><g clip-path="url(#p9)"><use href="#frost" class="drift"/></g><rect x="412" y="740" width="552" height="232" rx="22" fill="rgba(250,251,252,0.80)"/><rect x="412.5" y="740.5" width="551" height="231" rx="21.5" fill="none" stroke="#0D1114" stroke-opacity=".10"/><rect x="413.5" y="741.5" width="549" height="229" rx="20.5" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
 <text x="436" y="778" class="h">Atividade</text>
-<text x="940" y="778" class="mono" text-anchor="end">2.082 contribuições em 12 meses</text>
+<text x="940" y="778" class="mono" text-anchor="end">2.084 contribuições em 12 meses</text>
 <text x="436" y="846.5" class="tiny">seg</text>
 <text x="436" y="878.5" class="tiny">qua</text>
 <text x="436" y="910.5" class="tiny">sex</text>
@@ -348,7 +348,8 @@
 <rect x="918" y="868" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.9" class="cell" style="animation-delay:1032ms"/>
 <rect x="918" y="884" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.66" class="cell" style="animation-delay:1032ms"/>
 <rect x="918" y="900" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.66" class="cell" style="animation-delay:1032ms"/>
-<text x="436" y="952" class="mono">atualizado em 25 dez 2026</text>
+<rect x="918" y="916" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.24" class="cell" style="animation-delay:1032ms"/>
+<text x="436" y="952" class="mono">atualizado em 26 dez 2026</text>
 <rect x="894" y="941" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.9"/>
 <rect x="878" y="941" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.66"/>
 <rect x="862" y="941" width="13" height="13" rx="3" fill="#0D1114" fill-opacity="0.44"/>
